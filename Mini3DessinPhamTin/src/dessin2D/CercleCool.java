@@ -12,12 +12,24 @@ import java.awt.geom.Path2D;
 
 import javax.swing.JPanel;
 
+/**
+ * @author Huu Tin Pham
+ * Classe JPanel qui créer différents objets.
+ */
 public class CercleCool extends JPanel {
 
-	private Ellipse2D.Double cercle1, cercle2;
+
+	/**
+	 * Initialisation des variables cercle1, cercle2, ligneRouge et triangle qui servent à créer différents objets.
+	 */
+	private Ellipse2D.Double cercle1, cercle2;	
 	private Line2D.Double ligneRouge;
 	private Path2D.Double triangle;
-
+	
+	
+	/**
+	 * Initialisation des variables diametreCercle1, diametreCercle2, largeurTrait, traitVoulu, couleurVoulu.
+	 */
 	private double diametreCercle1 = 80;
 	private double diametreCercle2 = diametreCercle1 * 0.75;
 	private double largeurTrait = 5;
@@ -25,12 +37,12 @@ public class CercleCool extends JPanel {
 	private boolean couleurVoulu = true;
 
 	/**
-	 * Create the panel.
+	 * Création du panel.
 	 */
 	public CercleCool() {
 
 		setBackground(Color.black); // arriere-plan
-		setPreferredSize(new Dimension(180, 120));
+		setPreferredSize(new Dimension(100, 100));
 		setLayout(null);
 
 	}
@@ -95,9 +107,12 @@ public class CercleCool extends JPanel {
 			g2d.fill(ligneRouge);
 		}
 		
-		triangle = new Path2D.Double();
+		triangle = creerTriangleCentre();
 		g2d.setColor(Color.magenta);
 		g2d.draw(triangle);
+		
+		g2d.setColor(Color.white);
+		g2d.drawString("Bonjour", 0, getHeight());
 
 	}
 
