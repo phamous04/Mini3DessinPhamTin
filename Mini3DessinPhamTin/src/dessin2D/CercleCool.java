@@ -25,8 +25,8 @@ public class CercleCool extends JPanel {
 	private Ellipse2D.Double cercle1, cercle2;	
 	private Line2D.Double ligneRouge;
 	private Path2D.Double triangle;
-	
-	
+
+
 	/**
 	 * Initialisation des variables diametreCercle1, diametreCercle2, largeurTrait, traitVoulu, couleurVoulu.
 	 */
@@ -47,6 +47,10 @@ public class CercleCool extends JPanel {
 
 	}
 
+	/**
+	 * Méthode qui créer le triangle centré
+	 * @return le triangle
+	 */
 	private Path2D.Double creerTriangleCentre() {
 
 		Path2D.Double triangle = new Path2D.Double();
@@ -67,7 +71,13 @@ public class CercleCool extends JPanel {
 		return (triangle);
 
 	}
-
+	/**
+	 * Méthode qui crée toutes les composantes dans le panel
+	 * Le grand cercle
+	 * Le petit cercle
+	 * La ligne médiane rouge
+	 * Le triangle
+	 */
 	@Override
 	public void paintComponent(Graphics g) {	
 		super.paintComponent( g ); 
@@ -106,27 +116,39 @@ public class CercleCool extends JPanel {
 			g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 			g2d.fill(ligneRouge);
 		}
-		
+
 		triangle = creerTriangleCentre();
 		g2d.setColor(Color.magenta);
 		g2d.draw(triangle);
-		
+
 		g2d.setColor(Color.white);
 		g2d.drawString("Bonjour", 0, getHeight());
 
 	}
 
+	/**
+	 * Méthode qui change le diamètre des deux cercle selon le parametre qu'on lui donne
+	 * @param diamètre
+	 */
 	public void setDiametre(double diametre) {
 		this.diametreCercle1 = diametre;
 		this.diametreCercle2 = this.diametreCercle1 * 0.75;
 		repaint();
 	}
 
+	/**
+	 * Méthode qui fait en sorte que le trait apparait ou pas
+	 * @param voulu (vrai ou faux)
+	 */
 	public void setTraitVoulu(boolean voulu) {
 		this.traitVoulu = voulu;
 		repaint();
 	}
 
+	/**
+	 * Méthode qui fait changer la couleur du grand cercle (bleu / vert)
+	 * @param couleur (vrai ou faux)
+	 */
 	public void setCouleur(boolean couleur) {
 		this.couleurVoulu = couleur;
 		repaint();
